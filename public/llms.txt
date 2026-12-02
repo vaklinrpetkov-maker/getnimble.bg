@@ -19,3 +19,12 @@
 2. План и цена: ясен план с цена по етапи.
 3. Внедряване: на етапи, без да спира работата на фирмата.
 4. Обучение и развитие: обучава екипа и добавя нови автоматизации.
+
+## English
+
+> Nimble (Нимбъл ЕООД / Nimble Ltd.) is a company based in Sofia, Bulgaria, that brings artificial intelligence into businesses: business process automation, AI assistants and website chatbots, CRM and ERP systems, system integration, AI search optimization (GEO) and AI training for teams. It works with companies across Bulgaria.
+
+- [Home](https://getnimble.bg/en/): all solutions, how Nimble works, and a case study from construction and real estate
+- [AI for business](https://getnimble.bg/en/ai-for-business/): how Nimble implements AI in companies, example automations, steps and FAQ
+- [AI training for teams](https://getnimble.bg/en/ai-training/): hands-on training built on examples from the team's own work, online or on site
+- [AI search optimization (GEO)](https://getnimble.bg/en/geo-ai-search-optimization/): how Nimble helps companies appear in the answers of ChatGPT, Gemini and Perplexity

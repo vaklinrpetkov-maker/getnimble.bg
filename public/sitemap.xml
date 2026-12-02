@@ -1,16 +1,45 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- Add one <url> entry here for every new page. -->
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<!-- Add one <url> entry here for every new page, in every language it exists in.
+     The xhtml:link lines tell search engines which pages are translations of each other. -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://getnimble.bg/</loc>
+    <xhtml:link rel="alternate" hreflang="bg" href="https://getnimble.bg/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://getnimble.bg/en/"/>
+  </url>
+  <url>
+    <loc>https://getnimble.bg/en/</loc>
+    <xhtml:link rel="alternate" hreflang="bg" href="https://getnimble.bg/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://getnimble.bg/en/"/>
   </url>
   <url>
     <loc>https://getnimble.bg/izkustven-intelekt-za-biznesa/</loc>
+    <xhtml:link rel="alternate" hreflang="bg" href="https://getnimble.bg/izkustven-intelekt-za-biznesa/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://getnimble.bg/en/ai-for-business/"/>
+  </url>
+  <url>
+    <loc>https://getnimble.bg/en/ai-for-business/</loc>
+    <xhtml:link rel="alternate" hreflang="bg" href="https://getnimble.bg/izkustven-intelekt-za-biznesa/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://getnimble.bg/en/ai-for-business/"/>
   </url>
   <url>
     <loc>https://getnimble.bg/obuchenie-izkustven-intelekt/</loc>
+    <xhtml:link rel="alternate" hreflang="bg" href="https://getnimble.bg/obuchenie-izkustven-intelekt/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://getnimble.bg/en/ai-training/"/>
+  </url>
+  <url>
+    <loc>https://getnimble.bg/en/ai-training/</loc>
+    <xhtml:link rel="alternate" hreflang="bg" href="https://getnimble.bg/obuchenie-izkustven-intelekt/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://getnimble.bg/en/ai-training/"/>
   </url>
   <url>
     <loc>https://getnimble.bg/optimizatsiya-za-ai-tarsachki/</loc>
+    <xhtml:link rel="alternate" hreflang="bg" href="https://getnimble.bg/optimizatsiya-za-ai-tarsachki/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://getnimble.bg/en/geo-ai-search-optimization/"/>
+  </url>
+  <url>
+    <loc>https://getnimble.bg/en/geo-ai-search-optimization/</loc>
+    <xhtml:link rel="alternate" hreflang="bg" href="https://getnimble.bg/optimizatsiya-za-ai-tarsachki/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://getnimble.bg/en/geo-ai-search-optimization/"/>
   </url>
 </urlset>

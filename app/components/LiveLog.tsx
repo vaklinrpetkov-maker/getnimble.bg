@@ -3,17 +3,6 @@
 import { useEffect, useState } from "react";
 import { ACCENT } from "../accent";
 
-// Illustrative automation events shown in the hero's live log.
-const EVENTS: [string, string][] = [
-  ["Фактура от доставчик разчетена", "за одобрение"],
-  ["Ново запитване от сайта", "контакт в CRM"],
-  ["Телефонен разговор обобщен", "2 задачи"],
-  ["Договор генериран по шаблон", "за подпис"],
-  ["Напомняне за плащане", "изпратено"],
-  ["Наличност под минимум в склада", "поръчка"],
-  ["Седмичен отчет обновен", "готов"],
-  ["AI асистент отговори на клиент", "решено"],
-];
 const INTERVAL_MS = 2800;
 const VISIBLE_ROWS = 4;
 
@@ -24,7 +13,8 @@ function timeFor(n: number) {
   return `${hh}:${mm}`;
 }
 
-export default function LiveLog() {
+// `events` are illustrative automation events: [what happened, outcome].
+export default function LiveLog({ events }: { events: [string, string][] }) {
   const [tick, setTick] = useState(0);
 
   useEffect(() => {
@@ -34,7 +24,7 @@ export default function LiveLog() {
 
   const rows = Array.from({ length: VISIBLE_ROWS }, (_, i) => {
     const n = tick - i;
-    const ev = EVENTS[((n % EVENTS.length) + EVENTS.length) % EVENTS.length];
+    const ev = events[((n % events.length) + events.length) % events.length];
     return { n, i, time: timeFor(n), text: ev[0], tag: `→ ${ev[1]}` };
   });
 

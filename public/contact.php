@@ -43,13 +43,14 @@ if (field('website', 200) !== '') {
 $name = preg_replace('/[\r\n]+/', ' ', field('name', 100));
 $contact = preg_replace('/[\r\n]+/', ' ', field('contact', 150));
 $message = field('message', 3000);
+$lang = field('lang', 2) === 'en' ? 'английска' : 'българска';
 
 if ($name === '' || $contact === '' || $message === '') {
     respond(422, false);
 }
 
 $subject = '=?UTF-8?B?' . base64_encode('Запитване от сайта: ' . $name) . '?=';
-$body = "Име: {$name}\nКонтакт: {$contact}\n\nЗапитване:\n{$message}\n\n--\nИзпратено от формата на getnimble.bg\n";
+$body = "Име: {$name}\nКонтакт: {$contact}\n\nЗапитване:\n{$message}\n\n--\nИзпратено от формата на getnimble.bg ({$lang} версия)\n";
 
 $headers = [
     'From: =?UTF-8?B?' . base64_encode('Nimble сайт') . '?= <' . MAIL_FROM . '>',

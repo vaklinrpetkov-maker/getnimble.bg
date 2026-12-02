@@ -24,29 +24,31 @@ This writes a plain static website to `out/`. You can:
 
 ## Where things are
 
+The site exists in Bulgarian (`/`) and English (`/en/`). Both use the same components. Only the text differs.
+
 | File | What it holds |
 | --- | --- |
-| `app/page.tsx` | The whole homepage: all sections and copy |
-| `app/components/RotatingWord.tsx` | The rotating word in the headline (рутината / фактурите / …) |
-| `app/components/LiveLog.tsx` | The live automation log under the hero |
-| `app/globals.css` | Animations (marquee, word swap, blinking dot, travelling dots) and reduced-motion support |
+| `app/i18n.ts` | Languages, the address of every page in each language, and short interface texts (menu, buttons, form) |
+| `app/content/home.ts` | All homepage text, one object per language |
+| `app/components/HomePage.tsx` | The homepage layout |
+| `app/(bg)/…/page.tsx`, `app/(en)/en/…/page.tsx` | The service pages. Each file holds only that page's text |
+| `app/components/ServicePage.tsx` | Layout and structured data shared by the service pages |
+| `app/components/SiteChrome.tsx`, `HeaderMenu.tsx` | Header, collapsible menu, language switch and footer |
+| `app/components/RootShell.tsx` | The `<html>` shell, homepage title and description, company structured data |
+| `app/components/ConsultDialog.tsx`, `public/contact.php` | The consultation form and the script that emails it |
+| `app/components/og.tsx`, `app/og/<lang>.png/route.tsx` | Social preview images, generated at build time |
+| `app/globals.css` | Animations, menu, form and hover styles |
 | `app/accent.ts` | The accent colour (`#7A2E24`); change it once to restyle every accent |
-| `app/layout.tsx` | Page title, description, social preview tags and fonts (Literata, Golos Text, JetBrains Mono) |
+| `public/robots.txt`, `sitemap.xml`, `llms.txt`, `.htaccess` | Crawler rules, page list, summary for AI assistants, server rules |
+
+## Adding a page
+
+1. Add its address for both languages to `ROUTES` in `app/i18n.ts`.
+2. Create the page file in `app/(bg)/` and in `app/(en)/en/`.
+3. Add both addresses to `public/sitemap.xml` and `public/llms.txt`.
 
 ## Hidden until real content is ready
 
-The client quote and the case-study figures are switched off with `SHOW_TESTIMONIAL` at the top of `app/page.tsx`. Fill in the quote, name, position and figures there, then set it to `true`.
+The client quote and case-study figures appear when `caseStudy.testimonial` is filled in for a language in `app/content/home.ts`. It is left out for now.
 
-## SEO files
-
-- `app/layout.tsx`: page title, description, canonical URL and the structured data (company and services)
-- `app/opengraph-image.tsx`: the social preview image, generated at build time
-- `public/robots.txt`, `public/sitemap.xml`: add every new page to the sitemap
-- `public/.htaccess`: HTTPS redirect, 404 page and the preview image content type
-
-## Service pages
-
-- `app/izkustven-intelekt-za-biznesa/page.tsx` and `app/obuchenie-izkustven-intelekt/page.tsx` hold only the text of each page.
-- `app/components/ServicePage.tsx` is their shared layout and structured data (service, FAQ, breadcrumb).
-- `app/components/SiteChrome.tsx` is the header and footer used by every page.
-- `public/llms.txt` is a plain-text summary of the company for AI assistants. Update it when a page is added.
+The four headline figures in `stats` in the same file are illustrative. Replace them with measured results.

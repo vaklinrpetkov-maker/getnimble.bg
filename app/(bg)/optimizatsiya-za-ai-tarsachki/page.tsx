@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
-import ServicePage, { serviceMetadata, type ServicePageData } from "../components/ServicePage";
-import { PAGES } from "../components/SiteChrome";
+import ServicePage, { serviceMetadata, type ServicePageData } from "../../components/ServicePage";
 
 const page: ServicePageData = {
-  path: PAGES.geo.href,
+  lang: "bg",
+  key: "geo",
   eyebrow: "Оптимизация за AI търсачки (GEO)",
   title: "Оптимизация за AI търсачки (GEO)",
   lead:
@@ -76,8 +76,7 @@ const page: ServicePageData = {
     },
   ],
   related: {
-    href: PAGES.ai.href,
-    label: PAGES.ai.label,
+    page: "ai",
     text: "Как внедряваме AI във фирми: автоматизации, асистенти и системи.",
   },
   cta: {

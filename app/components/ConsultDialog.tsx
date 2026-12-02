@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { UI, type Lang } from "../i18n";
 
 type Status = "idle" | "sending" | "sent" | "error";
 
@@ -8,7 +9,8 @@ type Status = "idle" | "sending" | "sent" | "error";
 // Any element with a `data-consult` attribute opens it. Without JavaScript those
 // elements keep working as normal links. The form posts to /contact.php, which
 // only exists on the hosting server, so sending fails under `npm run dev`.
-export default function ConsultDialog() {
+export default function ConsultDialog({ lang }: { lang: Lang }) {
+  const t = UI[lang].dialog;
   const dialogRef = useRef<HTMLDialogElement>(null);
   const [status, setStatus] = useState<Status>("idle");
 
@@ -52,34 +54,36 @@ export default function ConsultDialog() {
       }}
     >
       <div className="nb-dialog-body">
-        <button type="button" className="nb-dialog-close" aria-label="Затвори" onClick={close}>
+        <button type="button" className="nb-dialog-close" aria-label={t.close} onClick={close}>
           ×
         </button>
         <h2 id="consult-title" className="nb-dialog-title">
-          Заявете консултация
+          {t.title}
         </h2>
 
         {status === "sent" ? (
           <div role="status" className="nb-dialog-done">
-            <p>Благодарим! Получихме запитването и ще се свържем с вас.</p>
+            <p>{t.sent}</p>
             <button type="button" className="nb-submit" onClick={close}>
-              Затвори
+              {t.close}
             </button>
           </div>
         ) : (
           <form onSubmit={onSubmit} className="nb-form">
             <label className="nb-field">
-              <span>Име</span>
+              <span>{t.name}</span>
               <input name="name" type="text" required maxLength={100} autoComplete="name" autoFocus />
             </label>
             <label className="nb-field">
-              <span>Контакт</span>
-              <input name="contact" type="text" required maxLength={150} placeholder="Телефон или имейл" />
+              <span>{t.contact}</span>
+              <input name="contact" type="text" required maxLength={150} placeholder={t.contactPlaceholder} />
             </label>
             <label className="nb-field">
-              <span>Запитване</span>
+              <span>{t.message}</span>
               <textarea name="message" required maxLength={3000} rows={4} />
             </label>
+            {/* Tells the office which language version of the site the visitor used. */}
+            <input type="hidden" name="lang" value={lang} />
             {/* Spam trap: hidden from people, filled in by bots. */}
             <label className="nb-hp" aria-hidden="true">
               Website
@@ -87,14 +91,13 @@ export default function ConsultDialog() {
             </label>
             {status === "error" && (
               <p role="alert" className="nb-form-error">
-                Не успяхме да изпратим запитването. Пишете ни на{" "}
-                <a href="mailto:office@getnimble.bg">office@getnimble.bg</a>.
+                {t.error} <a href="mailto:office@getnimble.bg">office@getnimble.bg</a>.
               </p>
             )}
             <button type="submit" className="nb-submit" disabled={status === "sending"}>
-              {status === "sending" ? "Изпращане…" : "Изпрати"}
+              {status === "sending" ? t.sending : t.send}
             </button>
-            <p className="nb-form-note">Използваме данните само за да се свържем с вас.</p>
+            <p className="nb-form-note">{t.note}</p>
           </form>
         )}
       </div>

@@ -1,8 +1,9 @@
+import type { Metadata } from "next";
 import { ACCENT } from "../accent";
+import { OG_IMAGE, ROUTES, SITE_URL, UI, alternates, type Lang, type PageKey } from "../i18n";
 import ConsultDialog from "./ConsultDialog";
 import { SiteFooter, SiteHeader } from "./SiteChrome";
 
-const SITE_URL = "https://getnimble.bg";
 const SERIF = "'Literata', Georgia, serif";
 const MONO = "'JetBrains Mono', monospace";
 
@@ -16,20 +17,21 @@ export type ServiceSection = {
 };
 
 export type ServicePageData = {
-  path: string; // e.g. "/obuchenie-izkustven-intelekt/"
+  lang: Lang;
+  key: Exclude<PageKey, "home">; // which page this is; its address comes from ROUTES
   eyebrow: string;
   title: string; // the H1
   lead: string; // direct answer: what, for whom, where
   serviceName: string; // name used in structured data
   sections: ServiceSection[];
   faq: { q: string; a: string }[];
-  related: { href: string; label: string; text: string };
+  related: { page: Exclude<PageKey, "home">; text: string };
   cta: { title: string; text: string };
 };
 
 // Structured data for one service page: the service, its FAQ and the breadcrumb.
 function jsonLd(page: ServicePageData) {
-  const url = SITE_URL + page.path;
+  const url = SITE_URL + ROUTES[page.lang][page.key];
   return [
     {
       "@context": "https://schema.org",
@@ -39,12 +41,13 @@ function jsonLd(page: ServicePageData) {
       description: page.lead,
       url,
       provider: { "@id": `${SITE_URL}/#organization` },
-      areaServed: { "@type": "Country", name: "България" },
-      inLanguage: "bg",
+      areaServed: { "@type": "Country", name: UI[page.lang].country },
+      inLanguage: page.lang,
     },
     {
       "@context": "https://schema.org",
       "@type": "FAQPage",
+      inLanguage: page.lang,
       mainEntity: page.faq.map(({ q, a }) => ({
         "@type": "Question",
         name: q,
@@ -55,7 +58,7 @@ function jsonLd(page: ServicePageData) {
       "@context": "https://schema.org",
       "@type": "BreadcrumbList",
       itemListElement: [
-        { "@type": "ListItem", position: 1, name: "Nimble", item: `${SITE_URL}/` },
+        { "@type": "ListItem", position: 1, name: "Nimble", item: SITE_URL + ROUTES[page.lang].home },
         { "@type": "ListItem", position: 2, name: page.eyebrow, item: url },
       ],
     },
@@ -64,19 +67,23 @@ function jsonLd(page: ServicePageData) {
 
 // Layout shared by the service pages. Each page file only supplies the text.
 export default function ServicePage({ page }: { page: ServicePageData }) {
+  const { lang } = page;
+  const ui = UI[lang];
+  const routes = ROUTES[lang];
+
   return (
     <div style={{ background: '#F4F1EA', color: '#1E1B16', fontFamily: "'Golos Text', 'Segoe UI', Arial, sans-serif", fontSize: '17px', lineHeight: '1.6' }}>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd(page)) }} />
-      <SiteHeader />
+      <SiteHeader lang={lang} page={page.key} />
 
       <main>
         <section style={{ maxWidth: '1200px', margin: '0 auto', padding: '88px 32px 72px', display: 'flex', flexDirection: 'column', gap: '28px' }}>
           <p style={{ margin: '0', fontFamily: MONO, fontSize: '13px', letterSpacing: '0.08em', textTransform: 'uppercase', color: '#55504A' }}>
-            <a href="/" style={{ color: '#55504A', textDecoration: 'none' }}>Nimble</a> · {page.eyebrow}
+            <a href={routes.home} style={{ color: '#55504A', textDecoration: 'none' }}>Nimble</a> · {page.eyebrow}
           </p>
           <h1 style={{ margin: '0', maxWidth: '980px', fontFamily: SERIF, fontWeight: '400', fontSize: 'clamp(38px, 5vw, 72px)', lineHeight: '1.06', letterSpacing: '-0.025em', textWrap: 'balance' }}>{page.title}</h1>
           <p style={{ margin: '0', maxWidth: '760px', fontSize: '21px', color: '#3C3832' }}>{page.lead}</p>
-          <a href="/#contact" data-consult className="nb-btn" style={{ textDecoration: 'none', background: '#1E1B16', color: '#F4F1EA', padding: '15px 22px', alignSelf: 'flex-start', minHeight: '24px', display: 'flex', alignItems: 'center', fontWeight: '500' }}>Заявете консултация</a>
+          <a href={`${routes.home}#contact`} data-consult className="nb-btn" style={{ textDecoration: 'none', background: '#1E1B16', color: '#F4F1EA', padding: '15px 22px', alignSelf: 'flex-start', minHeight: '24px', display: 'flex', alignItems: 'center', fontWeight: '500' }}>{ui.cta}</a>
         </section>
 
         {page.sections.map((section) => (
@@ -115,7 +122,7 @@ export default function ServicePage({ page }: { page: ServicePageData }) {
 
         <section style={{ borderTop: '1px solid #1E1B16', background: '#EBE6DB' }}>
           <div style={{ maxWidth: '1200px', margin: '0 auto', padding: '72px 32px', display: 'flex', flexWrap: 'wrap', gap: '32px 64px' }}>
-            <h2 style={{ flex: '1 1 280px', margin: '0', fontFamily: SERIF, fontWeight: '400', fontSize: 'clamp(28px, 3vw, 38px)', lineHeight: '1.15', letterSpacing: '-0.015em' }}>Често задавани въпроси</h2>
+            <h2 style={{ flex: '1 1 280px', margin: '0', fontFamily: SERIF, fontWeight: '400', fontSize: 'clamp(28px, 3vw, 38px)', lineHeight: '1.15', letterSpacing: '-0.015em' }}>{ui.faqHeading}</h2>
             <div style={{ flex: '999 1 560px', minWidth: '0', display: 'flex', flexDirection: 'column' }}>
               {page.faq.map(({ q, a }) => (
                 <div key={q} style={{ padding: '22px 0', borderTop: '1px solid #C9C2B4', display: 'flex', flexDirection: 'column', gap: '8px' }}>
@@ -129,9 +136,9 @@ export default function ServicePage({ page }: { page: ServicePageData }) {
 
         <section style={{ borderTop: '1px solid #1E1B16' }}>
           <div style={{ maxWidth: '1200px', margin: '0 auto', padding: '56px 32px', display: 'flex', flexWrap: 'wrap', gap: '12px 64px', alignItems: 'baseline' }}>
-            <p style={{ flex: '1 1 280px', margin: '0', fontFamily: MONO, fontSize: '13px', letterSpacing: '0.08em', textTransform: 'uppercase', color: '#55504A' }}>Вижте още</p>
+            <p style={{ flex: '1 1 280px', margin: '0', fontFamily: MONO, fontSize: '13px', letterSpacing: '0.08em', textTransform: 'uppercase', color: '#55504A' }}>{ui.seeAlso}</p>
             <p style={{ flex: '999 1 560px', minWidth: '0', margin: '0', fontSize: '19px' }}>
-              <a href={page.related.href} style={{ fontFamily: SERIF, fontSize: '24px', textUnderlineOffset: '4px' }}>{page.related.label}</a>
+              <a href={routes[page.related.page]} style={{ fontFamily: SERIF, fontSize: '24px', textUnderlineOffset: '4px' }}>{ui.pageLabel[page.related.page]}</a>
               <span style={{ display: 'block', color: '#3C3832', marginTop: '6px' }}>{page.related.text}</span>
             </p>
           </div>
@@ -142,31 +149,29 @@ export default function ServicePage({ page }: { page: ServicePageData }) {
             <h2 style={{ flex: '999 1 560px', minWidth: '0', margin: '0', fontFamily: SERIF, fontWeight: '400', fontSize: 'clamp(32px, 4vw, 56px)', lineHeight: '1.08', letterSpacing: '-0.02em', textWrap: 'balance' }}>{page.cta.title}</h2>
             <div style={{ flex: '1 1 280px', minWidth: '0', display: 'flex', flexDirection: 'column', gap: '14px' }}>
               <p style={{ margin: '0', color: '#D6D0C4' }}>{page.cta.text}</p>
-              <a href="mailto:office@getnimble.bg" data-consult style={{ textDecoration: 'none', background: ACCENT, color: '#FFFFFF', padding: '16px 24px', fontWeight: '500', alignSelf: 'flex-start', minHeight: '24px', display: 'flex', alignItems: 'center' }}>Заявете консултация</a>
+              <a href="mailto:office@getnimble.bg" data-consult style={{ textDecoration: 'none', background: ACCENT, color: '#FFFFFF', padding: '16px 24px', fontWeight: '500', alignSelf: 'flex-start', minHeight: '24px', display: 'flex', alignItems: 'center' }}>{ui.cta}</a>
               <a href="mailto:office@getnimble.bg" style={{ fontSize: '15px', color: '#D6D0C4' }}>office@getnimble.bg</a>
             </div>
           </div>
         </section>
       </main>
 
-      <SiteFooter />
-      <ConsultDialog />
+      <SiteFooter lang={lang} />
+      <ConsultDialog lang={lang} />
     </div>
   );
 }
 
-// Page metadata with the page's own canonical URL. Without this, a page would
-// inherit the homepage canonical from the root layout.
-// A page that sets its own openGraph block loses the image inherited from the
-// root, so the shared preview image is named here again.
-const OG_IMAGE = { url: "/opengraph-image", width: 1200, height: 630, alt: "Nimble: автоматизация на бизнес процеси и AI решения за бизнеса" };
-
-export function serviceMetadata(page: ServicePageData, title: string, description: string) {
+// Page metadata: its own canonical address, links to the other language, and the
+// preview image. A page that sets its own openGraph block loses the image inherited
+// from the layout, so it is named here again.
+export function serviceMetadata(page: ServicePageData, title: string, description: string): Metadata {
+  const image = OG_IMAGE[page.lang];
   return {
     title,
     description,
-    alternates: { canonical: page.path },
-    openGraph: { title, description, url: SITE_URL + page.path, siteName: "Nimble", locale: "bg_BG", type: "website" as const, images: [OG_IMAGE] },
-    twitter: { card: "summary_large_image" as const, title, description, images: [OG_IMAGE.url] },
+    alternates: alternates(page.lang, page.key),
+    openGraph: { title, description, url: SITE_URL + ROUTES[page.lang][page.key], siteName: "Nimble", locale: UI[page.lang].ogLocale, type: "website", images: [image] },
+    twitter: { card: "summary_large_image", title, description, images: [image.url] },
   };
 }

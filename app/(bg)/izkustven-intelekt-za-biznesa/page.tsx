@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
-import ServicePage, { serviceMetadata, type ServicePageData } from "../components/ServicePage";
-import { PAGES } from "../components/SiteChrome";
+import ServicePage, { serviceMetadata, type ServicePageData } from "../../components/ServicePage";
+import { ROUTES, UI } from "../../i18n";
 
 const page: ServicePageData = {
-  path: PAGES.ai.href,
+  lang: "bg",
+  key: "ai",
   eyebrow: "Изкуствен интелект за бизнеса",
   title: "Изкуствен интелект за бизнеса, който върши реална работа",
   lead:
@@ -40,8 +41,8 @@ const page: ServicePageData = {
         { title: "AI асистенти и чатбот за сайт", text: "Отговарят на клиенти и служители денонощно, на български." },
         { title: "CRM и ERP системи", text: "Поръчки, склад, клиенти и продажби в една система." },
         { title: "Интеграция на системи", text: "Програмите ви обменят данни сами." },
-        { title: PAGES.geo.label, text: "ChatGPT, Gemini и Perplexity да препоръчват вашата фирма, когато клиентите питат.", href: PAGES.geo.href },
-        { title: PAGES.training.label, text: "Екипът се учи да работи с AI върху реални задачи.", href: PAGES.training.href },
+        { title: UI.bg.pageLabel.geo, text: "ChatGPT, Gemini и Perplexity да препоръчват вашата фирма, когато клиентите питат.", href: ROUTES.bg.geo },
+        { title: UI.bg.pageLabel.training, text: "Екипът се учи да работи с AI върху реални задачи.", href: ROUTES.bg.training },
       ],
     },
   ],
@@ -72,8 +73,7 @@ const page: ServicePageData = {
     },
   ],
   related: {
-    href: PAGES.training.href,
-    label: PAGES.training.label,
+    page: "training",
     text: "Практическо обучение за екипи, с примери от вашата работа.",
   },
   cta: {
